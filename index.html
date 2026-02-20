@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+        }
+
+        img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        p {
+            color: white;
+            text-align: center;
+        }
+
+        div {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 400px;
+            gap: 10px;
+        }
+
+        button {
+            width: 100px;
+            height: 50px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <img id="pictureGallery" src="1.jpg" alt="Gallery image">
+    <div>
+        <button id="backButton" onclick="bck()"><</button>
+        <p id="picnump">1/10</p>
+        <button id="forwardButton" onclick="fwd()">></button>
+    </div>
+
+    <script>
+        let picNum = 1;
+        let textNum = 1;
+
+        function fwd() {
+            picNum++;
+            textNum++;
+
+            if (picNum > 10) picNum = 1;
+            if (textNum > 10) textNum = 1;
+
+            document.getElementById("picnump").innerHTML = `${textNum}/10`;
+            document.getElementById("pictureGallery").src = `${picNum}.jpg`;
+        }
+
+        function bck() {
+            picNum--;
+            textNum--;
+
+            if (picNum < 1) picNum = 10;
+            if (textNum < 1) textNum = 10;
+
+            document.getElementById("picnump").innerHTML = `${textNum}/10`;
+            document.getElementById("pictureGallery").src = `${picNum}.jpg`;
+        }
+    </script>
+</body>
+</html>
